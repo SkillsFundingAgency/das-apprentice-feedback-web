@@ -35,7 +35,9 @@ namespace SFA.DAS.ApprenticeFeedback.Web.UnitTests.Pages
                         new EngagementLink { Name = "TestLinkB", Url = "http://example-b.com/page1/page2" },
                         new EngagementLink { Name = "TestLinkE", Url = "http://example-e.com/page3?someParameter=someValue" },
                         new EngagementLink { Name = "TestLinkF", Url = "http://example-f.com?someParameter=someValue" },
-                        new EngagementLink { Name = "TestLinkG", Url = "http://example-g.com" }
+                        new EngagementLink { Name = "TestLinkG", Url = "http://example-g.com" },
+                        new EngagementLink { Name = "TestLinkH", Url = "http://example-h.com/page#section" },
+                        new EngagementLink { Name = "TestLinkI", Url = "http://example-i.com/page?someParameter=someValue#section" }
                 }
             };
             
@@ -80,6 +82,11 @@ namespace SFA.DAS.ApprenticeFeedback.Web.UnitTests.Pages
         [TestCase("TestLinkG", "appWelcome", "http://example-g.com?utm_source=apprentice_feedback&utm_medium=email&utm_campaign=engagement&utm_content=template_appWelcome", 505)]
         [TestCase("TestLinkG", "", "http://example-g.com", 505)]
         [TestCase("TestLinkG", null, "http://example-g.com", 505)]
+        [TestCase("TestLinkH", "appStart", "http://example-h.com/page?utm_source=apprentice_feedback&utm_medium=email&utm_campaign=engagement&utm_content=template_appStart#section", 606)]
+        [TestCase("TestLinkH", "", "http://example-h.com/page#section", 606)]
+        [TestCase("TestLinkH", null, "http://example-h.com/page#section", 606)]
+        [TestCase("TestLinkI", "appStart", "http://example-i.com/page?someParameter=someValue&utm_source=apprentice_feedback&utm_medium=email&utm_campaign=engagement&utm_content=template_appStart#section", 707)]
+        [TestCase("TestLinkI", null, "http://example-i.com/page?someParameter=someValue#section", 707)]
         public async Task WhenValidLinkNamePassed_RedirectToLinkUrlOccurs(string linkName, string templateName, string expectedUrl, long feedbackTransactionId)
         {
             // Arrange

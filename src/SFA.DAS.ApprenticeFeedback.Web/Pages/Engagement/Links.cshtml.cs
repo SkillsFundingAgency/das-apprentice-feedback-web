@@ -80,7 +80,7 @@ namespace SFA.DAS.ApprenticeFeedback.Web.Pages.Engagement
             string path = uriBuilder.Path != "/" ? uriBuilder.Path : string.Empty;
             string query = queryParameters.Count > 0 ? $"?{queryParameters}" : string.Empty;
 
-            return $"{uriBuilder.Scheme}://{uriBuilder.Host}{path}{query}";
+            return $"{uriBuilder.Scheme}://{uriBuilder.Host}{path}{query}{uriBuilder.Fragment}";
         }
     }
 }
